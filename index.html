@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sreedevi Aryasomayajula - Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1a1f3a;
+            --accent: #00d9ff;
+            --accent-warm: #ff6b9d;
+            --text: #e8edf4;
+            --text-dim: #8892a6;
+            --card-bg: rgba(26, 31, 58, 0.6);
+            --border: rgba(0, 217, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-20px, -20px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, var(--secondary) 0%, transparent 100%);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 40px rgba(0, 217, 255, 0.4); }
+            50% { box-shadow: 0 0 60px rgba(0, 217, 255, 0.6); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .social-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-number {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+            border-radius: 2px;
+        }
+
+        /* Repository Grid */
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .repo-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .repo-card:nth-child(1) { animation-delay: 0.1s; }
+        .repo-card:nth-child(2) { animation-delay: 0.2s; }
+        .repo-card:nth-child(3) { animation-delay: 0.3s; }
+        .repo-card:nth-child(4) { animation-delay: 0.4s; }
+        .repo-card:nth-child(5) { animation-delay: 0.5s; }
+        .repo-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .repo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(255, 107, 157, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .repo-card:hover::before {
+            opacity: 1;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .repo-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .repo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .repo-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            flex: 1;
+            transition: color 0.3s ease;
+        }
+
+        .repo-card:hover .repo-name {
+            color: var(--accent);
+        }
+
+        .repo-visibility {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            background: rgba(0, 217, 255, 0.2);
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .repo-visibility.private {
+            background: rgba(255, 107, 157, 0.2);
+            color: var(--accent-warm);
+        }
+
+        .repo-description {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .repo-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .language-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .lang-typescript { background: #3178c6; }
+        .lang-python { background: #3572A5; }
+        .lang-javascript { background: #f1e05a; }
+        .lang-html { background: #e34c26; }
+        .lang-css { background: #563d7c; }
+        .lang-csharp { background: #178600; }
+        .lang-cpp { background: #f34b7d; }
+        .lang-r { background: #198CE7; }
+        .lang-shell { background: #89e051; }
+        .lang-tsql { background: #e38c00; }
+        .lang-jupyter { background: #DA5B0B; }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .skill-tag {
+            padding: 0.6rem 1.2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-tag:hover {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(255, 107, 157, 0.2));
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+            color: var(--text-dim);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-warm);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .repo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .social-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            padding-top: 8px;
+            animation: fadeOut 1s ease-out 3s forwards;
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        .scroll-indicator::before {
+            content: '';
+            width: 4px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDown {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(12px); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="profile-section">
+            <div class="avatar">SA</div>
+            <div>
+                <h1>Sreedevi Aryasomayajula</h1>
+                <p class="subtitle">Student at Lovely Professional University</p>
+                <div class="social-stats">
+                    <div class="stat">
+                        <span class="stat-number">29</span>
+                        <span>Repositories</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1</span>
+                        <span>Follower</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span>Following</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3</span>
+                        <span>Stars</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="https://github.com/017Asd" class="nav-link" target="_blank">GitHub Profile</a>
+        <a href="#repositories" class="nav-link">Repositories</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <main>
+        <section id="repositories">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="repo-grid">
+                <!-- Portfolio Website -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🌐</div>
+                        <a href="https://github.com/017Asd/017Asd.github.io" class="repo-name" target="_blank">017Asd.github.io</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">Personal portfolio website showcasing projects and skills</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">⭐ Updated recently</span>
+                    </div>
+                </div>
+
+                <!-- DotNet -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">💻</div>
+                        <a href="https://github.com/017Asd/DotNet" class="repo-name" target="_blank">DotNet</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">.NET projects and C# programming exercises</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-csharp"></span>
+                            C#
+                        </span>
+                        <span class="meta-item">📅 Updated 1 hour ago</span>
+                    </div>
+                </div>
+
+                <!-- SQL -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🗄️</div>
+                        <a href="https://github.com/017Asd/sql" class="repo-name" target="_blank">sql</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">SQL database projects and TSQL scripts</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-tsql"></span>
+                            TSQL
+                        </span>
+                        <span class="meta-item">📅 Updated 2 weeks ago</span>
+                    </div>
+                </div>
+
+                <!-- Federated Learning Simulation -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🤖</div>
+                        <a href="https://github.com/017Asd/FederatedLearningSimulation" class="repo-name" target="_blank">FederatedLearningSimulation</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">Machine Learning project implementing Federated Learning algorithms</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-jupyter"></span>
+                            Jupyter Notebook
+                        </span>
+                        <span class="meta-item">📅 Updated 2 weeks ago</span>
+                    </div>
+                </div>
+
+                <!-- DevOps Practical -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">⚙️</div>
+                        <a href="https://github.com/017Asd/devops-practical" class="repo-name" target="_blank">devops-practical</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">DevOps practices and automation scripts</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-shell"></span>
+                            Shell
+                        </span>
+                        <span class="meta-item">📅 Updated last month</span>
+                    </div>
+                </div>
+
+                <!-- Expenso Together Now -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">💰</div>
+                        <a href="https://github.com/017Asd/expenso-together-now" class="repo-name" target="_blank">expenso-together-now</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">Expense tracking application built with TypeScript</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-typescript"></span>
+                            TypeScript
+                        </span>
+                        <span class="meta-item">📅 Jun 23, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Automation -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🔧</div>
+                        <a href="https://github.com/017Asd/automation" class="repo-name" target="_blank">automation</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">Python automation scripts and tools</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-python"></span>
+                            Python
+                        </span>
+                        <span class="meta-item">📅 May 18, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Vitt -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🎨</div>
+                        <a href="https://github.com/017Asd/Vitt" class="repo-name" target="_blank">Vitt</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">CSS styling project</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-css"></span>
+                            CSS
+                        </span>
+                        <span class="meta-item">📅 May 24, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Language -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🌍</div>
+                        <a href="https://github.com/017Asd/language" class="repo-name" target="_blank">language</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">HTML and web development project</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-html"></span>
+                            HTML
+                        </span>
+                        <span class="meta-item">📅 May 25, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Game Code -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">🎮</div>
+                        <a href="https://github.com/017Asd/gamecode_KOC25_CipherSchools" class="repo-name" target="_blank">gamecode_KOC25_CipherSchools</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">Python game development project from CipherSchools</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-python"></span>
+                            Python
+                        </span>
+                        <span class="meta-item">⭐ 1</span>
+                        <span class="meta-item">📅 Dec 2, 2022</span>
+                    </div>
+                </div>
+
+                <!-- Programming Assignment Coursera -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">📊</div>
+                        <a href="https://github.com/017Asd/Programming-Assignmet2-Coursera" class="repo-name" target="_blank">Programming-Assignment2-Coursera</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">R programming assignments from Coursera</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-r"></span>
+                            R
+                        </span>
+                        <span class="meta-item">📅 Apr 11, 2024</span>
+                    </div>
+                </div>
+
+                <!-- Week4 JavaScript CipherSchools -->
+                <div class="repo-card">
+                    <div class="repo-header">
+                        <div class="repo-icon">📝</div>
+                        <a href="https://github.com/017Asd/week4-IP-CipherSchools" class="repo-name" target="_blank">week4-IP-CipherSchools</a>
+                        <span class="repo-visibility">Public</span>
+                    </div>
+                    <p class="repo-description">JavaScript projects from CipherSchools Week 4</p>
+                    <div class="repo-meta">
+                        <span class="meta-item">
+                            <span class="language-dot lang-javascript"></span>
+                            JavaScript
+                        </span>
+                        <span class="meta-item">📅 Jan 10, 2023</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" style="margin-top: 5rem;">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <span class="skill-tag">C#</span>
+                <span class="skill-tag">.NET</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">HTML/CSS</span>
+                <span class="skill-tag">SQL/TSQL</span>
+                <span class="skill-tag">R</span>
+                <span class="skill-tag">C++</span>
+                <span class="skill-tag">Shell Scripting</span>
+                <span class="skill-tag">Machine Learning</span>
+                <span class="skill-tag">Federated Learning</span>
+                <span class="skill-tag">DevOps</span>
+                <span class="skill-tag">Jupyter Notebook</span>
+                <span class="skill-tag">Git/GitHub</span>
+                <span class="skill-tag">Web Development</span>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2026 Sreedevi Aryasomayajula. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://github.com/017Asd" class="footer-link" target="_blank">GitHub</a>
+            <a href="mailto:your.email@example.com" class="footer-link">Email</a>
+            <a href="https://linkedin.com/in/yourprofile" class="footer-link" target="_blank">LinkedIn</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">Built with passion and code ✨</p>
+    </footer>
+
+    <div class="scroll-indicator"></div>
+</body>
+</html>
